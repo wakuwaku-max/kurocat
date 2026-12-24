@@ -37,6 +37,7 @@ import { STAGE_PRIORITY, StageArbiter } from './core/stageArbiter';
 import { ActivityRegistry, InteractiveSceneHost } from './core/activityHost';
 import { CompanionDirector } from './companion/director';
 import type { CompanionHabitFlags } from './companion/types';
+import { formatBeijingNow } from './beijingTime';
 import {
   DEFAULT_BUILTIN_CATS,
   isNonCatBreedId,
@@ -11132,6 +11133,19 @@ async function bootstrap(): Promise<void> {
         : engine?.onCatTapAtClientPoint(clientX, clientY) ?? null;
     if (zone && !privacyActive) {
       syncPetInteractionToLive({ kind: 'tap', zone });
+
+      // Tap the cat: pop a short-lived bubble showing the current Beijing time.
+      // Skipped while an exclusive interaction (fishing / cafe / piano / treat /
+      // co-op game) is active, so it never fights those scene bubbles.
+      const inExclusiveScene =
+        fishingSnapshot.active ||
+        cafeModeActive ||
+        pianoModeActive ||
+        treatModeActive ||
+        Boolean(activeVisitCoopGame);
+      if (!inExclusiveScene) {
+        companionDirector?.announceTapTime(`北京时间 ${formatBeijingNow()}`, '🕐', 3600);
+      }
     }
   };
 

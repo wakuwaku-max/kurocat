@@ -1137,6 +1137,21 @@ export class CompanionDirector {
     }
   }
 
+  /**
+   * User tapped the cat: show a short-lived one-off bubble (e.g. Beijing time).
+   * Does not touch persistent companion memory; yields to Privacy / Exclusive scenes.
+   */
+  public announceTapTime(text: string, icon = '🕐', ttlMs = 3600): void {
+    if (this.scope.isDisposed()) return;
+    this.showBubble({
+      sceneId: 'tap_time',
+      icon,
+      text,
+      emojiOnly: icon,
+      ttlMs,
+    });
+  }
+
   private showBubble(spec: CompanionBubbleSpec): void {
     if (!this.bubbleEl) return;
     if (this.arbiter.hasClaimAtOrAbove(STAGE_PRIORITY.PRIVACY, ['companion-bubble'])) {

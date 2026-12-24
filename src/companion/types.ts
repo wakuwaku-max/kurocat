@@ -17,7 +17,8 @@ export type CompanionSceneId =
   | 'reunion'
   | 'anniversary'
   | 'worry_toss'
-  | 'gift_claimed';
+  | 'gift_claimed'
+  | 'tap_time';
 
 export interface CatBondMemory {
   chinScratches: number;
