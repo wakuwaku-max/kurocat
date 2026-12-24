@@ -11144,7 +11144,7 @@ async function bootstrap(): Promise<void> {
         treatModeActive ||
         Boolean(activeVisitCoopGame);
       if (!inExclusiveScene) {
-        companionDirector?.announceTapTime(`北京时间 ${formatBeijingNow()}`, '🕐', 3600);
+        companionDirector?.announceTapTime(formatBeijingNow(), '🕐', 3600);
       }
     }
   };
